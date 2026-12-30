@@ -8,10 +8,10 @@ export default function Home() {
       <Navbar />
 
       {/* Main Split Hero */}
-      <main className="mx-auto w-full max-w-5xl px-0 py-0">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[300px_1fr] md:gap-14">
+      <main className="mx-auto w-full max-w-5xl px-6 py-12 md:py-16">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[300px_1fr] md:gap-14">
           {/* Left: Square B&W Portrait */}
-          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-lg border border-border/50 bg-surface">
+          <div className="mx-auto w-full max-w-[220px] overflow-hidden rounded-lg border border-border/50 bg-surface sm:max-w-[260px] md:max-w-[300px]">
             <Image
               src="/avatar1.jpg"
               alt="Muhammad Niko Kenara"
@@ -24,10 +24,10 @@ export default function Home() {
 
           {/* Right: Intro & Bio */}
           <div className="flex flex-col">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-center text-3xl font-bold tracking-tight sm:text-4xl md:text-left md:text-5xl">
               Hi, I&apos;m Ken.
             </h1>
-            <p className="mt-2 text-lg text-foreground/90">
+            <p className="mt-2 text-center text-base text-foreground/90 sm:text-lg md:text-left">
               Computer Science grad, systems tinkerer, and photographer.
             </p>
 
@@ -79,7 +79,7 @@ export default function Home() {
       </main>
 
       {/* Minimal Centered Footer */}
-      <footer className="pb-8 pt-8 text-center border-t border-white/15">
+      <footer className="border-t border-white/15 px-6 pb-8 pt-8 text-center">
         <div className="mb-4 flex items-center justify-center gap-6 text-muted">
           <a
             href="https://www.linkedin.com/in/muhammad-niko-kenara/"
@@ -109,7 +109,6 @@ export default function Home() {
         </div>
         <p className="text-xs text-muted">
           Copyright 2026, Muhammad Niko Kenara
-          
         </p>
       </footer>
     </div>

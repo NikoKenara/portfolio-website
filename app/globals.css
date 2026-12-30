@@ -25,9 +25,11 @@ body {
 }
 
 @layer base {
-  .prose-justify p {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
+  @media (min-width: 768px) {
+    .prose-justify p {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
   }
 }
