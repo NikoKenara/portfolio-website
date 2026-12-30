@@ -16,21 +16,22 @@ const coreWork: ProjectItem[] = [
         category: "Operations / 5 yrs",
         notes:
             "End-to-end reseller onboarding, invoicing, courier coordination, and the 2026 annual sales report.",
-        label: "Case study coming soon",
+        href: "/projects/morfem-merch",
+        label: "Morfem",
     },
     {
         title: "Self-Hosted Home Lab & Game Server",
         category: "Linux / Infra",
         notes:
             "Repurposed X96 STB (Armbian, TShock, systemd, tmux, Tailscale) and a fanless Toshiba NB250 headless NAS running Navidrome.",
-        label: "Docs coming soon",
+        label: "Self-Project",
     },
     {
         title: "S1 Thesis Project",
         category: "Academic / Thesis",
         notes:
             "Replace this with your thesis title, stack, and one-line problem/outcome summary.",
-        label: "Link pending",
+        label: "College",
     },
 ];
 
@@ -51,42 +52,67 @@ const experiments: ProjectItem[] = [
 ];
 
 function ProjectTable({ items }: { items: ProjectItem[] }) {
+    const rowClasses =
+        "grid grid-cols-1 gap-2 py-5 sm:grid-cols-[1fr_1.4fr_auto] sm:items-start sm:gap-6";
+
     return (
         <div className="mt-4 divide-y divide-border border-y border-border">
-            {items.map((item) => (
-                <div
-                    key={item.title}
-                    className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-[1fr_1.4fr_auto] sm:items-start sm:gap-6"
-                >
-                    <div>
-                        <h3 className="text-[15px] font-semibold text-foreground">
-                            {item.title}
-                        </h3>
-                        <span className="mt-1 block font-mono text-xs text-muted">
-                            {item.category}
-                        </span>
-                    </div>
+            {items.map((item) => {
+                const isLinked = Boolean(item.href);
 
-                    <p className="text-sm leading-relaxed text-muted">{item.notes}</p>
-
-                    <div className="sm:text-right">
-                        {item.href ? (
-                            <Link
-                                href={item.href}
-                                target={item.external ? "_blank" : undefined}
-                                rel={item.external ? "noreferrer" : undefined}
-                                className="font-mono text-xs text-foreground underline decoration-muted underline-offset-4 transition hover:decoration-foreground"
+                const content = (
+                    <>
+                        <div>
+                            <h3
+                                className={`text-[15px] font-semibold text-foreground transition-transform duration-200 ${isLinked ? "group-hover:translate-x-1" : ""
+                                    }`}
                             >
-                                {item.label ?? "View →"}
-                            </Link>
-                        ) : (
-                            <span className="font-mono text-xs text-muted/70">
-                                {item.label ?? "—"}
+                                {item.title}
+                            </h3>
+                            <span className="mt-1 block font-mono text-xs text-muted">
+                                {item.category}
                             </span>
-                        )}
+                        </div>
+
+                        <p
+                            className={`text-sm leading-relaxed transition-colors duration-200 ${isLinked
+                                    ? "text-muted group-hover:text-foreground/90"
+                                    : "text-muted"
+                                }`}
+                        >
+                            {item.notes}
+                        </p>
+
+                        <div className="sm:text-right">
+                            {item.href ? (
+                                <span className="font-mono text-xs font-medium text-foreground underline decoration-muted underline-offset-4 transition-all duration-200 group-hover:font-bold group-hover:decoration-foreground">
+                                    {item.label ?? "View →"}
+                                </span>
+                            ) : (
+                                <span className="font-mono text-xs text-muted/70">
+                                    {item.label ?? "—"}
+                                </span>
+                            )}
+                        </div>
+                    </>
+                );
+
+                return item.href ? (
+                    <Link
+                        key={item.title}
+                        href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noreferrer" : undefined}
+                        className={`group block transition ${rowClasses}`}
+                    >
+                        {content}
+                    </Link>
+                ) : (
+                    <div key={item.title} className={rowClasses}>
+                        {content}
                     </div>
-                </div>
-            ))}
+                );
+            })}
         </div>
     );
 }
