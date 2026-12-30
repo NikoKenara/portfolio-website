@@ -34,7 +34,7 @@ export default function Home() {
             {/* Hairline Divider */}
             <hr className="my-5 border-border" />
 
-            <div className="space-y-4 text-[15px] leading-relaxed text-foreground/85">
+            <div className="prose-justify space-y-4 text-[15px] leading-relaxed text-foreground/85">
               <p>
                 I graduated with a Bachelor&apos;s in Informatics Engineering (S1
                 Teknik Informatika) and focus on Linux systems, networking, and
@@ -82,7 +82,7 @@ export default function Home() {
       <footer className="pb-8 pt-8 text-center border-t border-white/15">
         <div className="mb-4 flex items-center justify-center gap-6 text-muted">
           <a
-            href="https://linkedin.com/in/yourusername"
+            href="https://www.linkedin.com/in/muhammad-niko-kenara/"
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn"
@@ -100,7 +100,7 @@ export default function Home() {
             GitHub
           </a>
           <a
-            href="mailto:your-email@example.com"
+            href="mailto:nikokenara@gmail.com"
             aria-label="Email"
             className="transition hover:text-foreground"
           >

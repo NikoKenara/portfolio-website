@@ -23,3 +23,11 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-sans);
 }
+
+@layer base {
+  .prose-justify p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+}
